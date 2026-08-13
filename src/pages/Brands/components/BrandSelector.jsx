@@ -4,7 +4,6 @@ function BrandSelector({ selectedBrand, setSelectedBrand }) {
   return (
     <section className="w-full">
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-        
         {/* Container Scroll - Horizontal di HP, Wrap/Tengah di Desktop */}
         <div
           className="
@@ -32,19 +31,21 @@ function BrandSelector({ selectedBrand, setSelectedBrand }) {
                 `}
               >
                 {/* Logo Image */}
-                <img 
-                  src={brand.logo} 
-                  alt={`${brand.name} logo`} 
+                <img
+                  src={brand.logo}
+                  alt={`${brand.name} logo`}
+                  loading="lazy"
+                  width="300"
+                  height="300"
                   className="h-7 w-7 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-110"
                 />
-                
+
                 {/* Brand Name */}
                 <span>{brand.name}</span>
               </button>
             );
           })}
         </div>
-        
       </div>
     </section>
   );

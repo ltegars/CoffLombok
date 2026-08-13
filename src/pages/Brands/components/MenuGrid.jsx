@@ -33,7 +33,6 @@ function MenuGrid({ menu }) {
   return (
     <section className="w-full pb-24 pt-5">
       <div className="mx-auto w-full max-w-6xl">
-        
         {/* Section Title */}
         <h2 className="mb-10 text-center text-2xl font-bold uppercase tracking-wider text-[#222222]">
           Our Menu
@@ -57,6 +56,9 @@ function MenuGrid({ menu }) {
                 <img
                   src={item.image}
                   alt={item.name}
+                  loading="lazy"
+                  width="300"
+                  height="300"
                   className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110 drop-shadow-md"
                 />
               </div>
@@ -66,7 +68,7 @@ function MenuGrid({ menu }) {
                 <h3 className="text-base font-bold uppercase tracking-wide text-[#222222]">
                   {item.name}
                 </h3>
-                
+
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-[#777777] line-clamp-3">
                   {item.description}
                 </p>
@@ -76,7 +78,7 @@ function MenuGrid({ menu }) {
                   <span className="text-base font-bold text-[#3A2A20]">
                     {item.price}
                   </span>
-                  
+
                   {/* Optional: Tombol / Ikon kecil (Bisa dihapus jika tidak perlu) */}
                   <span className="text-xs font-semibold text-[#EC0000] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                     Must Try

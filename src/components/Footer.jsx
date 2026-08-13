@@ -35,7 +35,14 @@ function Footer() {
       >
         {/* Brand */}
         <motion.div variants={itemVariants} className="max-w-xs">
-          <img src={logo} alt="CoffLombok" className="h-10 w-auto md:h-15 lg:h-20" />
+          <img
+            src={logo}
+            alt="CoffLombok"
+            loading="lazy"
+            width="300"
+            height="300"
+            className="h-10 w-auto md:h-15 lg:h-20"
+          />
 
           <p className="mt-4 text-sm leading-relaxed text-white/60">
             Discover local coffee bikes <br className="hidden sm:inline" />
@@ -44,8 +51,8 @@ function Footer() {
         </motion.div>
 
         {/* Links Grid */}
-        <motion.div 
-          variants={itemVariants} 
+        <motion.div
+          variants={itemVariants}
           className="grid grid-cols-2 gap-8 sm:gap-16 md:gap-20"
         >
           {/* Explore */}

@@ -46,7 +46,6 @@ function Navbar() {
       }`}
     >
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        
         {/* Logo + Brand Name */}
         <NavLink
           to="/"
@@ -57,6 +56,9 @@ function Navbar() {
           <img
             src={isTransparent ? scrollLogo : defaultLogo}
             alt="CoffLombok Logo"
+            loading="lazy"
+            width="300"
+            height="300"
             className="h-8 w-auto object-contain sm:h-9"
           />
           <span className="tracking-tight">CoffLombok</span>
@@ -74,8 +76,8 @@ function Navbar() {
                   isActive
                     ? "text-[#EC0000]"
                     : isTransparent
-                    ? "text-white/90 hover:text-white"
-                    : "text-[#1a1a1a]/80 hover:text-[#EC0000]"
+                      ? "text-white/90 hover:text-white"
+                      : "text-[#1a1a1a]/80 hover:text-[#EC0000]"
                 }
               `}
             >

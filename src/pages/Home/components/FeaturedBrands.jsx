@@ -80,7 +80,6 @@ function FeaturedBrands() {
   return (
     <section id="brands" className="bg-[#F6F3EF] py-16 md:py-24">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        
         {/* Heading Section - Animasi Muncul Pertama */}
         <motion.div
           initial="hidden"
@@ -89,21 +88,21 @@ function FeaturedBrands() {
           variants={containerVariants}
           className="mb-12 flex flex-col items-center text-center"
         >
-          <motion.span 
+          <motion.span
             variants={itemVariants}
             className="text-xs font-semibold uppercase tracking-[1.5px] text-[#EC0000]"
           >
             Featured Brands
           </motion.span>
 
-          <motion.h2 
+          <motion.h2
             variants={itemVariants}
             className="mt-3 text-3xl font-bold text-[#1A1A1A] sm:text-4xl"
           >
             Discover Lombok's Coffee Bikes
           </motion.h2>
 
-          <motion.p 
+          <motion.p
             variants={itemVariants}
             className="mt-4 max-w-2xl text-sm leading-relaxed text-[#666666] sm:text-base sm:leading-7"
           >
@@ -131,6 +130,9 @@ function FeaturedBrands() {
                 <img
                   src={brand.image}
                   alt={`Cover for ${brand.name}`}
+                  loading="lazy"
+                  width="300"
+                  height="300"
                   className="h-56 w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
                 />
               </div>
@@ -140,9 +142,12 @@ function FeaturedBrands() {
                 <img
                   src={brand.logo}
                   alt={`${brand.name} logo`}
+                  loading="lazy"
+                  width="300"
+                  height="300"
                   className="h-10 w-10 shrink-0 rounded-full object-cover shadow-sm ring-1 ring-black/5"
                 />
-                
+
                 <div className="flex flex-col justify-between">
                   <div>
                     <h3 className="text-lg font-bold text-[#1A1A1A] sm:text-xl">
@@ -159,9 +164,9 @@ function FeaturedBrands() {
                     className="mt-5 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#EC0000] transition-colors hover:text-[#c90000]"
                   >
                     View Brand
-                    <ArrowRight 
-                      size={16} 
-                      className="transition-transform duration-300 group-hover:translate-x-1" 
+                    <ArrowRight
+                      size={16}
+                      className="transition-transform duration-300 group-hover:translate-x-1"
                     />
                   </Link>
                 </div>
@@ -169,7 +174,6 @@ function FeaturedBrands() {
             </motion.article>
           ))}
         </motion.div>
-        
       </div>
     </section>
   );
