@@ -26,7 +26,7 @@ function ContactHero() {
         src={coffeeBean}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 z-0 w-36 scale-x-[-1]"
+        className="pointer-events-none absolute bottom-0 left-0 z-0 w-22 md:w-30 lg:w-36 scale-x-[-1]"
       />
 
       {/* Decorative coffee bean (Kanan Atas) - z-0 di belakang */}
@@ -40,7 +40,7 @@ function ContactHero() {
         src={coffeeBean}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-15 z-0 w-40"
+        className="pointer-events-none absolute right-0 top-18 z-0 w-32 md:w-40 md:top-15 lg:w-40"
       />
 
       {/* Content Wrapper - relative z-10 di depan */}

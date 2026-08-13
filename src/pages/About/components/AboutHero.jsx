@@ -28,7 +28,7 @@ function AboutHero() {
         src={coffeeBean}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 top-5 z-0 w-70"
+        className="pointer-events-none absolute -right-20 top-10 z-0 w-45 md:w-50 md:top-15 lg:w-70"
       />
 
       {/* Decorative Coffee Bean (Bawah Kiri) - z-0 (di belakang) */}
