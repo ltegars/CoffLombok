@@ -10,7 +10,7 @@ function Hero() {
         loop
         playsInline
       >
-        <source src="/videos/hero.mp4" type="video/mp4" />
+        <source src="/videos/hero2.mp4" type="video/mp4" />
       </video>  
 
       <div className="relative z-1 flex min-h-screen w-full items-center bg-black/45 justify-center">
