@@ -3,7 +3,7 @@ import ContactPanel from "./components/ContactPanel";
 
 function Contact() {
   return (
-    <main className="bg-white">
+    <main className="min-h-screen bg-white">
       <ContactHero />
       <ContactPanel />
     </main>

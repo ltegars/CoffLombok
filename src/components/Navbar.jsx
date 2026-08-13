@@ -1,141 +1,135 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { FaInstagram, FaWhatsapp, FaTiktok } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
 
 import defaultLogo from "../assets/icons/iconWeb-default.svg";
 import scrollLogo from "../assets/icons/iconWeb-scroll.svg";
 
+const navLinks = [
+  { name: "Home", path: "/" },
+  { name: "Brands", path: "/brands" },
+  { name: "About Us", path: "/about-us" },
+  { name: "Contact", path: "/contact" },
+];
+
 function Navbar() {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   const isHome = location.pathname === "/";
 
+  // Efek transisi background saat di-scroll
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > window.innerHeight);
+      setScrolled(window.scrollY > 20);
     };
 
     window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isTransparent = isHome && !scrolled;
+  // Otomatis tutup menu mobile saat berpindah halaman
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location]);
+
+  const isTransparent = isHome && !scrolled && !isOpen;
 
   return (
-    <nav
-      className={`
-        fixed top-0 left-0 z-1000
-        flex h-19 w-full items-center justify-center
-        transition-all duration-300
-
-        ${
-          isTransparent
-            ? "bg-transparent"
-            : "border-b border-black/8  backdrop-blur-[14px]"
-        }
-      `}
+    <header
+      className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 ${
+        isTransparent
+          ? "bg-transparent py-5"
+          : "bg-white/90 py-4 shadow-sm backdrop-blur-md border-b border-black/5"
+      }`}
     >
-      <div className="flex w-full max-w-300 items-center justify-between px-8">
-        {/* Logo + Brand */}
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        
+        {/* Logo + Brand Name */}
         <NavLink
           to="/"
-          className={`
-            flex items-center gap-2
-            text-lg font-bold
-            transition-colors duration-300
-
-            ${isTransparent ? "text-white" : "text-[#1a1a1a]"}
-          `}
+          className={`flex items-center gap-2.5 text-lg font-bold transition-colors duration-300 ${
+            isTransparent ? "text-white" : "text-[#1a1a1a]"
+          }`}
         >
           <img
             src={isTransparent ? scrollLogo : defaultLogo}
-            alt="CoffLombok"
-            className="w-9.5 object-contain"
+            alt="CoffLombok Logo"
+            className="h-8 w-auto object-contain sm:h-9"
           />
-
-          <span>CoffLombok</span>
+          <span className="tracking-tight">CoffLombok</span>
         </NavLink>
 
-        {/* Navigation */}
-        <div className="flex items-center gap-6">
-          {/* Home */}
-          <NavLink
-            to="/"
-            className={({ isActive }) => `
-              text-base font-medium transition-colors
+        {/* Desktop Navigation Links */}
+        <nav className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.path}
+              to={link.path}
+              className={({ isActive }) => `
+                text-sm font-semibold transition-colors duration-200
+                ${
+                  isActive
+                    ? "text-[#EC0000]"
+                    : isTransparent
+                    ? "text-white/90 hover:text-white"
+                    : "text-[#1a1a1a]/80 hover:text-[#EC0000]"
+                }
+              `}
+            >
+              {link.name}
+            </NavLink>
+          ))}
+        </nav>
 
-              ${
-                isActive
-                  ? "text-[#EC0000]"
-                  : isTransparent
-                    ? "text-white"
-                    : "text-[#1a1a1a]"
-              }
-            `}
-          >
-            Home
-          </NavLink>
-
-          {/* Brands */}
-          <NavLink
-            to="/brands"
-            className={({ isActive }) => `
-              text-base font-medium transition-colors
-
-              ${
-                isActive
-                  ? "text-[#EC0000]"
-                  : isTransparent
-                    ? "text-white"
-                    : "text-[#1a1a1a]"
-              }
-            `}
-          >
-            Brands
-          </NavLink>
-
-          {/* About */}
-          <NavLink
-            to="/about-us"
-            className={({ isActive }) => `
-              text-base font-medium transition-colors
-
-              ${
-                isActive
-                  ? "text-[#EC0000]"
-                  : isTransparent
-                    ? "text-white"
-                    : "text-[#1a1a1a]"
-              }
-            `}
-          >
-            About Us
-          </NavLink>
-
-          {/* Contact */}
-          <NavLink
-            to="/contact"
-            className={({ isActive }) => `
-              text-base font-medium transition-colors
-
-              ${
-                isActive
-                  ? "text-[#EC0000]"
-                  : isTransparent
-                    ? "text-white"
-                    : "text-[#1a1a1a]"
-              }
-            `}
-          >
-            Contact
-          </NavLink>
-        </div>
+        {/* Mobile Hamburger Button */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className={`flex h-10 w-10 items-center justify-center rounded-lg p-2 transition-colors md:hidden ${
+            isTransparent
+              ? "text-white hover:bg-white/10"
+              : "text-[#1a1a1a] hover:bg-black/5"
+          }`}
+          aria-label="Toggle navigation menu"
+        >
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
       </div>
-    </nav>
+
+      {/* Mobile Menu Dropdown Overlay */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="overflow-hidden border-b border-black/5 bg-white shadow-xl md:hidden"
+          >
+            <div className="flex flex-col gap-1 px-4 pt-3 pb-6 sm:px-6">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  className={({ isActive }) => `
+                    rounded-lg px-4 py-3 text-base font-semibold transition-colors
+                    ${
+                      isActive
+                        ? "bg-[#EC0000]/10 text-[#EC0000]"
+                        : "text-[#1a1a1a] hover:bg-black/5"
+                    }
+                  `}
+                >
+                  {link.name}
+                </NavLink>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }
 

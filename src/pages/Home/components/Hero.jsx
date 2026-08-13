@@ -1,8 +1,59 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { motion, useInView, animate } from "framer-motion";
+
+// Helper Component untuk Animasi Angka (Count-Up)
+function Counter({ from = 0, to, duration = 2, suffix = "" }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
+
+  useEffect(() => {
+    if (isInView && ref.current) {
+      const controls = animate(from, to, {
+        duration: duration,
+        ease: "easeOut",
+        onUpdate(value) {
+          if (ref.current) {
+            ref.current.textContent = Math.floor(value) + suffix;
+          }
+        },
+      });
+      return () => controls.stop();
+    }
+  }, [isInView, from, to, duration, suffix]);
+
+  return <span ref={ref}>{from}{suffix}</span>;
+}
+
+// Config utama untuk efek Staggered
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+// Config untuk tiap elemen
+const itemVariants = {
+  hidden: { opacity: 0, y: 25 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.215, 0.61, 0.355, 1],
+    },
+  },
+};
 
 function Hero() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden">
+      {/* Background Video */}
       <video
         className="absolute inset-0 z-0 h-full w-full scale-x-[-1] object-cover"
         autoPlay
@@ -11,66 +62,98 @@ function Hero() {
         playsInline
       >
         <source src="/videos/hero2.mp4" type="video/mp4" />
-      </video>  
+      </video>
 
-      <div className="relative z-1 flex min-h-screen w-full items-center bg-black/45 justify-center">
-        <div className=" flex w-full max-w-300 items-center pt-25 pb-15">
-          <div className="flex max-w-175 flex-col items-start">
-            <span className="inline-flex items-center rounded-full border border-white/25 bg-white/12 px-3.5 py-2 text-[13px] font-semibold tracking-[1.2px] text-white backdrop-blur-[10px]">
+      {/* Overlay & Content Container */}
+      <div className="relative z-10 flex min-h-screen w-full items-center justify-center bg-black/50 px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+        <div className="flex w-full max-w-6xl items-center">
+          
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="flex max-w-2xl flex-col items-start text-left"
+          >
+            {/* Badge */}
+            <motion.span
+              variants={itemVariants}
+              className="inline-flex items-center rounded-full border border-white/25 bg-white/12 px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-white backdrop-blur-md sm:px-4 sm:py-2 sm:text-xs md:text-sm"
+            >
               LOCAL COFFEE • ELECTRIC BIKES • LOMBOK
-            </span>
+            </motion.span>
 
-            <h1 className="mt-6 text-[58px] font-bold leading-[1.08] tracking-[-1.5px] text-white">
-              Discover Lombok's <br />
+            {/* Heading */}
+            <motion.h1
+              variants={itemVariants}
+              className="mt-5 text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"
+            >
+              Discover Lombok's <br className="hidden sm:inline" />
               Mobile Coffee Experience
-            </h1>
+            </motion.h1>
 
-            <p className="mt-6 max-w-147.5 text-[17px] leading-[1.7] text-white/85">
+            {/* Description */}
+            <motion.p
+              variants={itemVariants}
+              className="mt-4 max-w-xl text-base text-white/85 sm:mt-6 sm:text-lg sm:leading-relaxed"
+            >
               Explore local coffee bike brands, discover their signature drinks,
               and connect with them directly.
-            </p>
+            </motion.p>
 
-            <div className="mt-8 flex items-center gap-3.5">
+            {/* CTA Buttons */}
+            <motion.div
+              variants={itemVariants}
+              className="mt-8 flex w-full flex-row-reverse gap-3.5 sm:w-auto sm:flex-row sm:items-center"
+            >
               <Link
                 to="/brands"
-                className="inline-flex h-12 min-w-36.25 items-center justify-center rounded-full bg-[#ec0000] px-5.5 text-sm font-semibold text-white transition-all duration-250 ease-in-out hover:-translate-y-0.5 hover:bg-[#c90000]"
+                className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#ec0000] px-6 text-sm font-semibold text-white transition-all duration-250 ease-in-out hover:-translate-y-0.5 hover:bg-[#c90000] sm:w-auto"
               >
                 Explore Brands
               </Link>
 
               <Link
                 to="/about-us"
-                className="inline-flex h-12 min-w-36.25 items-center justify-center rounded-full border border-white/70 bg-white/8 px-5.5 text-sm font-semibold text-white backdrop-blur-[6px] transition-all duration-250 ease-in-out hover:-translate-y-0.5 hover:bg-white hover:text-[#1a1a1a]"
+                className="inline-flex h-12 w-full items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-md transition-all duration-250 ease-in-out hover:-translate-y-0.5 hover:bg-white hover:text-[#1a1a1a] sm:w-auto"
               >
                 Learn More
               </Link>
-            </div>
+            </motion.div>
 
-            <div className="mt-12.5 flex items-center gap-13.75">
+            {/* Stats dengan Animated Count-Up */}
+            <motion.div
+              variants={itemVariants}
+              className="mt-10 flex flex-wrap items-center gap-6 sm:mt-12 sm:gap-10 lg:gap-14"
+            >
               <div className="flex items-center gap-2">
-                <strong className="text-[28px] font-bold leading-none text-white">
-                  6+
+                <strong className="text-2xl font-bold leading-none text-white sm:text-3xl">
+                  <Counter to={6} suffix="+" duration={1.8} />
                 </strong>
-                <span className="text-[13px] text-white/75">Brands</span>
+                <span className="text-xs text-white/75 sm:text-sm">
+                  Brands
+                </span>
               </div>
 
               <div className="flex items-center gap-2">
-                <strong className="text-[28px] font-bold leading-none text-white">
-                  60+
+                <strong className="text-2xl font-bold leading-none text-white sm:text-3xl">
+                  <Counter to={60} suffix="+" duration={2} />
                 </strong>
-                <span className="text-[13px] text-white/75">Drinks</span>
+                <span className="text-xs text-white/75 sm:text-sm">
+                  Drinks
+                </span>
               </div>
 
               <div className="flex items-center gap-2">
-                <strong className="text-[28px] font-bold leading-none text-white">
-                  90%
+                <strong className="text-2xl font-bold leading-none text-white sm:text-3xl">
+                  <Counter to={90} suffix="%" duration={2.2} />
                 </strong>
-                <span className="text-[13px] text-white/75">
+                <span className="text-xs text-white/75 sm:text-sm">
                   Electric Bikes
                 </span>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
+
         </div>
       </div>
     </section>
