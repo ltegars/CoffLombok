@@ -51,15 +51,30 @@ const itemVariants = {
 };
 
 function Hero() {
+  const videoRef = useRef(null);
+
+  // Memaksa video langsung diputar tanpa tertahan delay React/Browser
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.defaultMuted = true;
+      videoRef.current.muted = true;
+      videoRef.current.play().catch((error) => {
+        console.log("Autoplay ditahan oleh browser:", error);
+      });
+    }
+  }, []);
+
   return (
-    <section className="relative min-h-screen w-full overflow-hidden">
+    <section className="relative min-h-screen w-full overflow-hidden bg-black">
       {/* Background Video */}
       <video
+        ref={videoRef}
         className="absolute inset-0 z-0 h-full w-full scale-x-[-1] object-cover"
         autoPlay
         muted
         loop
         playsInline
+        preload="auto"
       >
         <source src="/videos/hero2.mp4" type="video/mp4" />
       </video>
