@@ -10,3 +10,71 @@
     margin: 0;
   }
 }
+
+/* =================================================== */
+/* KUSTOMISASI GOOGLE TRANSLATE (TARUH DI PALING BAWAH) */
+/* =================================================== */
+
+.goog-te-banner-frame,
+.goog-te-banner,
+iframe.goog-te-banner-frame,
+.skiptranslate > iframe,
+#goog-gt-tt,
+.VIpgJd-yA0T2b-sA2Bfd-O9A3ed {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+}
+
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+body {
+  top: 0px !important;
+  position: static !important;
+}
+
+/* Kustomisasi Dropdown Google Translate */
+.goog-te-gadget {
+  font-family: inherit !important;
+  font-size: 0px !important;
+}
+
+.goog-te-gadget .goog-te-combo {
+  background-color: transparent !important;
+  border: none !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  outline: none !important;
+  cursor: pointer !important;
+  padding: 2px 0 !important;
+}
+
+/* Teks Putih saat Navbar Transparan */
+.translate-dark .goog-te-combo {
+  color: #ffffff !important;
+}
+
+/* Teks Gelap saat Navbar Putih */
+.translate-light .goog-te-combo {
+  color: #1a1a1a !important;
+}
+
+/* Warna Pilihan di Dalam Popup Dropdown */
+.goog-te-combo option {
+  background-color: #ffffff !important;
+  color: #1a1a1a !important;
+}
+
+/* Sembunyikan logo google kecil */
+.goog-logo-link,
+.goog-te-gadget span {
+  display: none !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}

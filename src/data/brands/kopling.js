@@ -13,7 +13,7 @@ const kopling = {
   name: "KOPLING",
   slogan: "Es Kopi Enak No.3 di Lombok.  Karena Yg Lain Ngaku No.1",
   office: "Head Office: Jln. Adi Sucipto Ruko Rinjani No.16 Rembiga, Mataram",
-  location: "Mataram & Sekitarnya",
+  location: "Mataram & Surrounding Areas",
   hours: "08:00–22:00",
   logo: koplingLogo,
 
@@ -40,8 +40,8 @@ const kopling = {
       image: kopiSusuKopling,
     },
     {
-      name: "Gula Aren",
-      description: "Espresso + Gula Aren + Fresh Milk",
+      name: "Palm Sugar",
+      description: "Espresso + Palm Sugar + Fresh Milk",
       price: "Rp 12.000",
       image: gulaArenKopling,
     },
@@ -59,7 +59,7 @@ const kopling = {
     },
     {
       name: "Salted Caramel",
-      description: "Espresso + Caramel syrup + Fresh Milk + Sedikit garam",
+      description: "Espresso + Caramel syrup + Fresh Milk + a little salt",
       price: "Rp 13.000",
       image: saltedCaramelKopling,
     },

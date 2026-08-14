@@ -12,7 +12,7 @@ const kelanaKopi = {
   slug: "kelana-kopi",
   name: "KELANA KOPI",
   slogan: "Biarkan Kopiku saja yang berkelana, hatimu jangan.",
-  location: "Mataram & Sekitarnya",
+  location: "Mataram & Surrounding Areas",
   hours: "10:00–18:00",
   logo: kelanaKopiLogo,
 
@@ -21,8 +21,7 @@ const kelanaKopi = {
       "https://www.instagram.com/kelanakopi.idn?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==&igsi=ZDNlZDc0MzIxNw==",
     whatsapp:
       "https://api.whatsapp.com/send/?phone=6281999205599&text&type=phone_number&app_absent=0",
-    tiktok:
-      "#",
+    tiktok: "#",
   },
 
   menu: [
@@ -39,8 +38,8 @@ const kelanaKopi = {
       image: kopiSusuKopling,
     },
     {
-      name: "Gula Aren",
-      description: "Espresso + Gula Aren + Fresh Milk",
+      name: "Palm Sugar",
+      description: "Espresso + Palm Sugar + Fresh Milk",
       price: "Rp 12.000",
       image: gulaArenKopling,
     },
@@ -58,7 +57,7 @@ const kelanaKopi = {
     },
     {
       name: "Salted Caramel",
-      description: "Espresso + Caramel syrup + Fresh Milk + Sedikit garam",
+      description: "Espresso + Caramel syrup + Fresh Milk + a little salt",
       price: "Rp 13.000",
       image: saltedCaramelKopling,
     },

@@ -12,7 +12,7 @@ const koling = {
   slug: "koling",
   name: "KOLING",
   slogan: "Butuh Kopi? Koling me aja !!!",
-  location: "Mataram & Sekitarnya",
+  location: "Mataram & Surrounding Areas",
   hours: "08:00–22:00",
   logo: kolingLogo,
 
@@ -39,8 +39,8 @@ const koling = {
       image: kopiSusu,
     },
     {
-      name: "Gula Aren",
-      description: "Espresso + Gula Aren + Fresh Milk",
+      name: "Palm Sugar",
+      description: "Espresso + Palm Sugar + Fresh Milk",
       price: "Rp 12.000",
       image: gulaAren,
     },
@@ -58,7 +58,7 @@ const koling = {
     },
     {
       name: "Salted Caramel",
-      description: "Espresso + Caramel syrup + Fresh Milk + Sedikit garam",
+      description: "Espresso + Caramel syrup + Fresh Milk + a little salt",
       price: "Rp 13.000",
       image: saltedCaramel,
     },

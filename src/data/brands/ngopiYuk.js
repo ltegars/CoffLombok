@@ -14,8 +14,9 @@ import { CgTrending } from "react-icons/cg";
 const ngopiYuk = {
   slug: "ngopi-yuk",
   name: "NGOPI YUK",
-  slogan: "Jalan Kemana Hari Ini. Franchise Kopi Keliling Anti Ribet Dekatkan Rasa Segarkan Suasana",
-  location: "Mataram & Sekitarnya",
+  slogan:
+    "Jalan Kemana Hari Ini. Franchise Kopi Keliling Anti Ribet Dekatkan Rasa Segarkan Suasana",
+  location: "Mataram & Surrounding Areas",
   hours: "08:00–22:00",
   logo: ngopiYukLogo,
 
@@ -24,8 +25,7 @@ const ngopiYuk = {
       "https://www.instagram.com/ngopiyukofficial?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==&igsi=ZDNlZDc0MzIxNw==",
     whatsapp:
       "https://api.whatsapp.com/send?phone=6285172355242&text=Hai%20Kak,%20Saya%20dapat%20info%20dari%20Instagram,%20minta%20info%20paket%20usaha%20selengkapnya&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAafHkOcwg9b2j3s5k5sd10-fkiEDcmiKd-Od-kMXvifpN13HHaPibTVRRMDpKQ_aem_GlLZXnZu6H5omR2gCWhoPA ",
-    tiktok:
-      "#",
+    tiktok: "#",
   },
 
   menu: [
@@ -36,19 +36,19 @@ const ngopiYuk = {
       image: americano,
     },
     {
-      name: "Es Kopi Gula Aren",
+      name: "Es Kopi Palm Sugar",
       description: "Espresso + Fresh Milk",
       price: "Rp 10.000",
       image: gulaAren,
     },
     {
       name: "Cappucino",
-      description: "Espresso + Gula Aren + Fresh Milk",
+      description: "Espresso + Palm Sugar + Fresh Milk",
       price: "Rp 10.000",
       image: cappucino,
     },
     {
-      name: "Es Kopi Susu Gula aren",
+      name: "Es Kopi Susu Palm Sugar",
       description: "Espresso + Vanilla syrup + Fresh Milk",
       price: "Rp 12.000",
       image: susuGulaAren,
@@ -61,7 +61,7 @@ const ngopiYuk = {
     },
     {
       name: "Butterscotch",
-      description: "Espresso + Caramel syrup + Fresh Milk + Sedikit garam",
+      description: "Espresso + Caramel syrup + Fresh Milk + a little salt",
       price: "Rp 12.000",
       image: butterscotch,
     },

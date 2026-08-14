@@ -14,7 +14,8 @@ const kupiKita = {
   slug: "kupi-kita",
   name: "KUPI KITA",
   slogan: "Kupi Kita Lombok",
-  office: "Outlet: Jl. Sriwijaya No.76, Cilinaya, Kec. Cakranegara, Kota Mataram",
+  office:
+    "Outlet: Jl. Sriwijaya No.76, Cilinaya, Kec. Cakranegara, Kota Mataram",
   location: "Mataram • Lombok Barat • Lombok Tengah • Lombok Timur",
   hours: "09:00–21:00",
   logo: kupiKitaLogo,
@@ -22,7 +23,8 @@ const kupiKita = {
   social: {
     instagram:
       "https://www.instagram.com/kupikita24?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==&igsi=ZDNlZDc0MzIxNw==",
-    whatsapp: "https://api.whatsapp.com/send/?phone=6287793987635&text&type=phone_number&app_absent=0",
+    whatsapp:
+      "https://api.whatsapp.com/send/?phone=6287793987635&text&type=phone_number&app_absent=0",
     tiktok:
       "https://www.tiktok.com/@kupikitalombok?is_from_webapp=1&sender_device=pc",
   },
@@ -36,7 +38,7 @@ const kupiKita = {
     },
     {
       name: "Americano Peach",
-      description: "Espresso + Buah Peach + Water",
+      description: "Espresso + Fresh Peach + Water",
       price: "Rp 8.000",
       image: americanoPeach,
     },
@@ -48,7 +50,7 @@ const kupiKita = {
     },
     {
       name: "Brown Sugar",
-      description: "Espresso + Gula Aren + Fresh Milk",
+      description: "Espresso + Palm Sugar + Fresh Milk",
       price: "Rp 12.000",
       image: brownSugar,
     },
@@ -60,7 +62,7 @@ const kupiKita = {
     },
     {
       name: "Salted Caramel",
-      description: "Espresso + Caramel syrup + Fresh Milk + Sedikit garam",
+      description: "Espresso + Caramel syrup + Fresh Milk + a little salt",
       price: "Rp 13.000",
       image: saltedCaramel,
     },

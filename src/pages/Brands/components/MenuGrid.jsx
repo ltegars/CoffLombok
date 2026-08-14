@@ -78,11 +78,6 @@ function MenuGrid({ menu }) {
                   <span className="text-base font-bold text-[#3A2A20]">
                     {item.price}
                   </span>
-
-                  {/* Optional: Tombol / Ikon kecil (Bisa dihapus jika tidak perlu) */}
-                  <span className="text-xs font-semibold text-[#EC0000] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    Must Try
-                  </span>
                 </div>
               </div>
             </motion.article>

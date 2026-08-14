@@ -13,15 +13,14 @@ const ecm = {
   name: "ECM JALAN JALAN",
   slogan: "#rumahkeduakitasemua",
   office: "Outlet: Jl.Amir Hamzah No.20 Karang Sukun, Mataram",
-  location: "Mataram & Sekitarnya",
+  location: "Mataram & Surrounding Areas",
   hours: "07:00–23:00",
   logo: ecmJalanJalanLogo,
 
   social: {
     instagram:
       "https://www.instagram.com/ecm.jalanjalan?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==&igsi=ZDNlZDc0MzIxNw==",
-    whatsapp:
-      "#",
+    whatsapp: "#",
     tiktok:
       "https://www.tiktok.com/@escoklatmaharani?is_from_webapp=1&sender_device=pc",
   },
@@ -40,8 +39,8 @@ const ecm = {
       image: kopiSusuKopling,
     },
     {
-      name: "Gula Aren",
-      description: "Espresso + Gula Aren + Fresh Milk",
+      name: "Palm Sugar",
+      description: "Espresso + Palm Sugar + Fresh Milk",
       price: "Rp 12.000",
       image: gulaArenKopling,
     },
@@ -59,7 +58,7 @@ const ecm = {
     },
     {
       name: "Salted Caramel",
-      description: "Espresso + Caramel syrup + Fresh Milk + Sedikit garam",
+      description: "Espresso + Caramel syrup + Fresh Milk + a little salt",
       price: "Rp 13.000",
       image: saltedCaramelKopling,
     },
