@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 import defaultLogo from "../assets/icons/iconWeb-default.svg";
 import scrollLogo from "../assets/icons/iconWeb-scroll.svg";
 
-// Data Link Navigasi
 const navLinks = [
   { name: "Home", path: "/" },
   { name: "Brands", path: "/brands" },
@@ -22,7 +21,6 @@ function Navbar() {
 
   const isHome = location.pathname === "/";
 
-  // Efek transisi background saat di-scroll
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -32,7 +30,6 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Otomatis tutup menu mobile saat berpindah halaman
   useEffect(() => {
     setIsOpen(false);
   }, [location]);
@@ -66,9 +63,10 @@ function Navbar() {
           <span className="tracking-tight">CoffLombok</span>
         </NavLink>
 
-        {/* Desktop Navigation Links + Language Switcher */}
-        <div className="hidden items-center gap-8 md:flex">
-          <nav className="flex items-center gap-8">
+        {/* Right Area: Nav Links + Language Switcher + Hamburger */}
+        <div className="flex items-center gap-3 sm:gap-4 md:gap-8">
+          {/* Desktop Nav Links */}
+          <nav className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
@@ -89,76 +87,57 @@ function Navbar() {
             ))}
           </nav>
 
-          {/* Language Switcher Desktop */}
-          <div
-            className={`pl-2 border-l ${
-              isTransparent ? "border-white/20" : "border-black/10"
-            }`}
-          >
-            <LanguageSwitcher
-              isTransparent={isTransparent}
-              id="google_translate_desktop"
-            />
+          {/* Language Switcher (Langsung Muncul di Mobile & Desktop Top Bar) */}
+          <div className={`md:pl-2 md:border-l ${isTransparent ? "md:border-white/20" : "md:border-black/10"}`}>
+            <LanguageSwitcher isTransparent={isTransparent} />
           </div>
-        </div>
 
-        {/* Mobile Hamburger Button */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className={`flex h-10 w-10 items-center justify-center rounded-lg p-2 transition-colors md:hidden ${
-            isTransparent
-              ? "text-white hover:bg-white/10"
-              : "text-[#1a1a1a] hover:bg-black/5"
-          }`}
-          aria-label="Toggle navigation menu"
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+          {/* Mobile Hamburger Button */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className={`flex h-10 w-10 items-center justify-center rounded-lg p-2 transition-colors md:hidden ${
+              isTransparent
+                ? "text-white hover:bg-white/10"
+                : "text-[#1a1a1a] hover:bg-black/5"
+            }`}
+            aria-label="Toggle navigation menu"
+          >
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Menu Dropdown Overlay */}
-      {/* Selalu di-render di DOM agar ID google_translate_mobile langsung siap dimuat */}
-      <motion.div
-        initial={false}
-        animate={{
-          height: isOpen ? "auto" : 0,
-          opacity: isOpen ? 1 : 0,
-        }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-        className={`overflow-hidden border-b border-black/5 bg-white shadow-xl md:hidden ${
-          isOpen ? "pointer-events-auto" : "pointer-events-none"
-        }`}
-      >
-        <div className="flex flex-col gap-1 px-4 pt-3 pb-6 sm:px-6">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              className={({ isActive }) => `
-                rounded-lg px-4 py-3 text-base font-semibold transition-colors
-                ${
-                  isActive
-                    ? "bg-[#EC0000]/10 text-[#EC0000]"
-                    : "text-[#1a1a1a] hover:bg-black/5"
-                }
-              `}
-            >
-              {link.name}
-            </NavLink>
-          ))}
-
-          {/* Language Switcher Mobile */}
-          <div className="mt-3 border-t border-black/10 pt-4 px-2 flex items-center justify-between">
-            <span className="text-xs font-semibold text-[#1a1a1a]/70">
-              Language / Bahasa:
-            </span>
-            <LanguageSwitcher
-              isTransparent={false}
-              id="google_translate_mobile"
-            />
-          </div>
-        </div>
-      </motion.div>
+      {/* Mobile Menu Dropdown Overlay (Menu Navigasi Saja) */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="overflow-hidden border-b border-black/5 bg-white shadow-xl md:hidden"
+          >
+            <div className="flex flex-col gap-1 px-4 pt-3 pb-6 sm:px-6">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  className={({ isActive }) => `
+                    rounded-lg px-4 py-3 text-base font-semibold transition-colors
+                    ${
+                      isActive
+                        ? "bg-[#EC0000]/10 text-[#EC0000]"
+                        : "text-[#1a1a1a] hover:bg-black/5"
+                    }
+                  `}
+                >
+                  {link.name}
+                </NavLink>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

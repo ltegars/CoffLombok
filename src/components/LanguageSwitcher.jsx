@@ -1,27 +1,22 @@
 import { useEffect } from "react";
 import { Globe } from "lucide-react";
 
-export default function LanguageSwitcher({ isTransparent = false, id = "google_translate_desktop" }) {
+export default function LanguageSwitcher({ isTransparent = false }) {
   useEffect(() => {
-    // Fungsi inisialisasi Google Translate
-    const initTranslate = () => {
+    window.googleTranslateElementInit = () => {
       if (window.google && window.google.translate) {
         new window.google.translate.TranslateElement(
           {
             pageLanguage: "en",
-            includedLanguages: "en,id,ja,zh-CN,ms,es,fr,de,ar",
+            includedLanguages: "en,id,ja,zh-CN,ms,es,fr,de",
             layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE,
             autoDisplay: false,
           },
-          id
+          "google_translate_element"
         );
       }
     };
 
-    // Daftarkan ke window
-    window.googleTranslateElementInit = initTranslate;
-
-    // Load script jika belum ada, atau panggil langsung jika sudah terload
     if (!document.getElementById("google-translate-script")) {
       const addScript = document.createElement("script");
       addScript.id = "google-translate-script";
@@ -31,24 +26,22 @@ export default function LanguageSwitcher({ isTransparent = false, id = "google_t
       addScript.async = true;
       document.body.appendChild(addScript);
     } else if (window.google && window.google.translate) {
-      initTranslate();
+      window.googleTranslateElementInit();
     }
-  }, [id]);
+  }, []);
 
   return (
     <div
-      className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 transition-colors duration-300 ${
+      className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 transition-colors duration-300 ${
         isTransparent
           ? "border-white/30 bg-black/20 text-white backdrop-blur-md"
           : "border-black/10 bg-black/5 text-[#1a1a1a]"
       }`}
     >
       <Globe size={16} className={`shrink-0 ${isTransparent ? "text-white" : "text-[#1a1a1a]"}`} />
-      
-      {/* Container ID Unik dan Class Warna */}
-      <div 
-        id={id} 
-        className={isTransparent ? "translate-dark" : "translate-light"} 
+      <div
+        id="google_translate_element"
+        className={isTransparent ? "translate-dark" : "translate-light"}
       />
     </div>
   );
