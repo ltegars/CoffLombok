@@ -1,14 +1,30 @@
 import { useEffect } from "react";
 import { Globe } from "lucide-react";
 
+// Bahasa default halaman: Inggris.
+// Indonesia (id) wajib ada dan diletakkan tepat setelah bahasa default.
+// Urutan ini juga menentukan urutan pilihan pada dropdown Google Translate.
+const PAGE_LANGUAGE = "en";
+const INCLUDED_LANGUAGES = [
+  "en", // English (default)
+  "id", // Bahasa Indonesia (wajib)
+  "ar", // Arabic
+  "ja", // Japanese
+  "zh-CN", // Chinese (Simplified)
+  "ms", // Malay
+  "es", // Spanish
+  "fr", // French
+  "de", // German
+];
+
 export default function LanguageSwitcher({ isTransparent = false }) {
   useEffect(() => {
     window.googleTranslateElementInit = () => {
       if (window.google && window.google.translate) {
         new window.google.translate.TranslateElement(
           {
-            pageLanguage: "en",
-            includedLanguages: "en,id,ja,zh-CN,ms,es,fr,de",
+            pageLanguage: PAGE_LANGUAGE,
+            includedLanguages: INCLUDED_LANGUAGES.join(","),
             layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE,
             autoDisplay: false,
           },
