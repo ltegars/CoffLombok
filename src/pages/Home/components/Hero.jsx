@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, useInView, animate } from "framer-motion";
+import { useInView, animate } from "framer-motion";
 
 // Helper Component untuk Animasi Angka (Count-Up)
 function Counter({ from = 0, to, duration = 2, suffix = "" }) {
@@ -25,56 +25,54 @@ function Counter({ from = 0, to, duration = 2, suffix = "" }) {
   return <span ref={ref}>{from}{suffix}</span>;
 }
 
-// Config utama untuk efek Staggered
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-// Config untuk tiap elemen
-const itemVariants = {
-  hidden: { opacity: 0, y: 25 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.215, 0.61, 0.355, 1],
-    },
-  },
-};
-
 function Hero() {
   const videoRef = useRef(null);
 
-  // Memaksa video langsung diputar tanpa tertahan delay React/Browser
+  // Putar video hanya saat terlihat (IntersectionObserver), pause saat di luar viewport.
+  // Menghindari decode/download yang tidak perlu dan menghemat baterai di mobile.
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.defaultMuted = true;
-      videoRef.current.muted = true;
-      videoRef.current.play().catch((error) => {
-        console.log("Autoplay ditahan oleh browser:", error);
-      });
-    }
+    const video = videoRef.current;
+    if (!video) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    video.muted = true;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {
+            // Autoplay ditahan browser — poster tetap tampil sebagai fallback.
+          });
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-black">
-      {/* Background Video */}
+      {/* Background Video — file sudah di-flip horizontal saat transcode,
+          jadi tidak perlu lagi class scale-x-[-1]. Poster tampil instan
+          sementara video dimuat, dan preload="metadata" menjaga video
+          tidak bersaing bandwidth dengan JS/CSS kritis. */}
       <video
         ref={videoRef}
-        className="absolute inset-0 z-0 h-full w-full scale-x-[-1] object-cover"
-        autoPlay
+        className="absolute inset-0 z-0 h-full w-full object-cover"
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
+        poster="/videos/hero-poster.webp"
+        aria-hidden="true"
       >
         <source src="/videos/hero2.mp4" type="video/mp4" />
       </video>
@@ -82,43 +80,40 @@ function Hero() {
       {/* Overlay & Content Container */}
       <div className="relative z-10 flex min-h-screen w-full items-center justify-center bg-black/50 px-4 py-16 sm:px-6 md:py-24 lg:px-8">
         <div className="flex w-full max-w-6xl items-center">
-          
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="flex max-w-2xl flex-col items-start text-left"
-          >
+          {/* Animasi masuk memakai CSS murni (index.css: .hero-rise/.hero-lcp).
+              H1 — elemen LCP — tidak lagi mulai dari opacity: 0, sehingga teks
+              langsung ter-paint saat React mount tanpa menunggu JS animasi. */}
+          <div className="flex max-w-2xl flex-col items-start text-left">
             {/* Badge */}
-            <motion.span
-              variants={itemVariants}
-              className="inline-flex items-center rounded-full border border-white/25 bg-white/12 px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-white backdrop-blur-md sm:px-4 sm:py-2 sm:text-xs md:text-sm"
+            <span
+              className="hero-rise inline-flex items-center rounded-full border border-white/25 bg-white/12 px-3.5 py-1.5 text-[11px] font-semibold tracking-wider text-white backdrop-blur-md sm:px-4 sm:py-2 sm:text-xs md:text-sm"
+              style={{ animationDelay: "0.05s" }}
             >
               LOCAL COFFEE • ELECTRIC BIKES • LOMBOK
-            </motion.span>
+            </span>
 
-            {/* Heading */}
-            <motion.h1
-              variants={itemVariants}
-              className="mt-5 text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"
+            {/* Heading (elemen LCP) — selalu terlihat, hanya animasi transform */}
+            <h1
+              className="hero-lcp mt-5 text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl"
+              style={{ animationDelay: "0.1s" }}
             >
               Discover Lombok's <br className="hidden sm:inline" />
               Mobile Coffee Experience
-            </motion.h1>
+            </h1>
 
             {/* Description */}
-            <motion.p
-              variants={itemVariants}
-              className="mt-4 max-w-xl text-base text-white/85 sm:mt-6 sm:text-lg sm:leading-relaxed"
+            <p
+              className="hero-rise mt-4 max-w-xl text-base text-white/85 sm:mt-6 sm:text-lg sm:leading-relaxed"
+              style={{ animationDelay: "0.25s" }}
             >
               Explore local coffee bike brands, discover their signature drinks,
               and connect with them directly.
-            </motion.p>
+            </p>
 
             {/* CTA Buttons */}
-            <motion.div
-              variants={itemVariants}
-              className="mt-8 flex w-full flex-row-reverse gap-3.5 sm:w-auto sm:flex-row sm:items-center"
+            <div
+              className="hero-rise mt-8 flex w-full flex-row-reverse gap-3.5 sm:w-auto sm:flex-row sm:items-center"
+              style={{ animationDelay: "0.4s" }}
             >
               <Link
                 to="/brands"
@@ -133,12 +128,12 @@ function Hero() {
               >
                 Learn More
               </Link>
-            </motion.div>
+            </div>
 
             {/* Stats dengan Animated Count-Up */}
-            <motion.div
-              variants={itemVariants}
-              className="mt-10 flex flex-wrap items-center gap-6 sm:mt-12 sm:gap-10 lg:gap-14"
+            <div
+              className="hero-rise mt-10 flex flex-wrap items-center gap-6 sm:mt-12 sm:gap-10 lg:gap-14"
+              style={{ animationDelay: "0.55s" }}
             >
               <div className="flex items-center gap-2">
                 <strong className="text-2xl font-bold leading-none text-white sm:text-3xl">
@@ -166,9 +161,8 @@ function Hero() {
                   Electric Bikes
                 </span>
               </div>
-            </motion.div>
-          </motion.div>
-
+            </div>
+          </div>
         </div>
       </div>
     </section>

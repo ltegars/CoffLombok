@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import coffeeBean from "../../../assets/images/coffee-bean2.svg";
+import coffeeBean from "../../../assets/images/coffee-bean2.webp";
 
 // Config Animasi Teks
 const fadeInUp = {

@@ -4,12 +4,12 @@ import { motion } from "framer-motion";
 
 // Asumsikan import path gambar dan logo sudah benar sesuai struktur foldermu
 import kopling from "../../../assets/images/kopling/brand-kopling.webp";
-import logoKopling from "../../../assets/icons/logo-kopling.svg";
-import logoKupiKita from "../../../assets/icons/logo-kupi-kita.svg";
-import logoEcm from "../../../assets/icons/logo-ecm.svg";
-import logoKoling from "../../../assets/icons/logo-koling.svg";
-import logoNgopiYuk from "../../../assets/icons/logo-ngopi-yuk.svg";
-import logoKelanaKopi from "../../../assets/icons/logo-kopling.svg"; // Pastikan ini tidak duplikat dengan kopling jika memang beda
+import logoKopling from "../../../assets/icons/logo-kopling.webp";
+import logoKupiKita from "../../../assets/icons/logo-kupi-kita.webp";
+import logoEcm from "../../../assets/icons/logo-ecm.webp";
+import logoKoling from "../../../assets/icons/logo-koling.webp";
+import logoNgopiYuk from "../../../assets/icons/logo-ngopi-yuk.webp";
+import logoKelanaKopi from "../../../assets/icons/logo-kelana-kopi.webp";
 
 const brands = [
   {

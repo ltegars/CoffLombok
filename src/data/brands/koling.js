@@ -1,4 +1,4 @@
-import kolingLogo from "../../assets/icons/logo-koling.svg";
+import kolingLogo from "../../assets/icons/logo-koling.webp";
 
 import americano from "../../assets/images/koling/americano-koling.webp";
 import gulaAren from "../../assets/images/koling/kopi-susu-koling.webp";

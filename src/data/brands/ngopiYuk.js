@@ -1,4 +1,4 @@
-import ngopiYukLogo from "../../assets/icons/logo-ngopi-yuk.svg";
+import ngopiYukLogo from "../../assets/icons/logo-ngopi-yuk.webp";
 
 import americano from "../../assets/images/ngopiYuk/americano-ngopi-yuk.webp";
 import belgianChocolate from "../../assets/images/ngopiYuk/belgian-chocolate-ngopi-yuk.webp";

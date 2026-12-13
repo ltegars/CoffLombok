@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import aboutMain from "../../../assets/images/about-main.webp";
 import aboutSecond from "../../../assets/images/about-second.webp";
-import coffeeBean from "../../../assets/images/coffee-bean.svg";
+import coffeeBean from "../../../assets/images/coffee-bean.webp";
 
 // Config Animasi Teks
 const fadeInUp = {

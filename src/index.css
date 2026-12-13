@@ -78,3 +78,47 @@ body {
   background-color: transparent !important;
   box-shadow: none !important;
 }
+
+/* =================================================== */
+/* ANIMASI MASUK HERO (CSS murni, tanpa JS)            */
+/* .hero-lcp: H1 TIDAK pernah opacity 0 — hanya       */
+/* transform — agar LCP ter-paint secepatnya.         */
+/* .hero-rise: elemen sekunder boleh fade dari 0.     */
+/* =================================================== */
+
+@keyframes hero-lcp-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-lcp {
+  animation: hero-lcp-rise 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) both;
+}
+
+.hero-rise {
+  opacity: 0;
+  animation: hero-rise 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-lcp,
+  .hero-rise {
+    animation: none;
+    opacity: 1;
+  }
+}

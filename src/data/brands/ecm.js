@@ -1,4 +1,4 @@
-import ecmJalanJalanLogo from "../../assets/icons/logo-ecm.svg";
+import ecmJalanJalanLogo from "../../assets/icons/logo-ecm.webp";
 
 import americanoKopling from "../../assets/images/kopling/americano-kopling.webp";
 import kopiSusuKopling from "../../assets/images/kopling/kopi-susu-kopling.webp";

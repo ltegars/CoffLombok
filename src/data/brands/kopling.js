@@ -1,4 +1,4 @@
-import koplingLogo from "../../assets/icons/logo-kopling.svg";
+import koplingLogo from "../../assets/icons/logo-kopling.webp";
 
 import americanoKopling from "../../assets/images/kopling/americano-kopling.webp";
 import kopiSusuKopling from "../../assets/images/kopling/kopi-susu-kopling.webp";

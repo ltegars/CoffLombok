@@ -4,8 +4,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
 
-import defaultLogo from "../assets/icons/iconWeb-default.svg";
-import scrollLogo from "../assets/icons/iconWeb-scroll.svg";
+import defaultLogo from "../assets/icons/iconWeb-default.webp";
+import scrollLogo from "../assets/icons/iconWeb-scroll.webp";
 
 const navLinks = [
   { name: "Home", path: "/" },

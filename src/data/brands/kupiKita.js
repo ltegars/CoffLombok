@@ -1,4 +1,4 @@
-import kupiKitaLogo from "../../assets/icons/logo-kupi-kita.svg";
+import kupiKitaLogo from "../../assets/icons/logo-kupi-kita.webp";
 
 import americano from "../../assets/images/kupiKita/americano-kupi-kita.webp";
 import kopiSusu from "../../assets/images/kupiKita/kopi-susu-kupi-kita.webp";

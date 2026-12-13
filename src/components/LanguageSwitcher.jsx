@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useRef, useState } from "react";
 import { Globe } from "lucide-react";
 
 // Bahasa default halaman: Inggris.
@@ -18,7 +18,16 @@ const INCLUDED_LANGUAGES = [
 ];
 
 export default function LanguageSwitcher({ isTransparent = false }) {
-  useEffect(() => {
+  // Script Google Translate TIDAK dimuat saat halaman dibuka.
+  // Baru dimuat malas saat pengguna menunjukkan niat (hover/fokus/klik),
+  // agar tidak bersaing dengan render hero di jalur kritis.
+  const loadingRef = useRef(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  const loadTranslate = () => {
+    if (loadingRef.current) return;
+    loadingRef.current = true;
+
     window.googleTranslateElementInit = () => {
       if (window.google && window.google.translate) {
         new window.google.translate.TranslateElement(
@@ -30,6 +39,7 @@ export default function LanguageSwitcher({ isTransparent = false }) {
           },
           "google_translate_element"
         );
+        setIsLoaded(true);
       }
     };
 
@@ -44,7 +54,7 @@ export default function LanguageSwitcher({ isTransparent = false }) {
     } else if (window.google && window.google.translate) {
       window.googleTranslateElementInit();
     }
-  }, []);
+  };
 
   return (
     <div
@@ -53,8 +63,18 @@ export default function LanguageSwitcher({ isTransparent = false }) {
           ? "border-white/30 bg-black/20 text-white backdrop-blur-md"
           : "border-black/10 bg-black/5 text-[#1a1a1a]"
       }`}
+      onMouseEnter={loadTranslate}
+      onFocus={loadTranslate}
+      onClick={loadTranslate}
+      onPointerDown={loadTranslate}
     >
       <Globe size={16} className={`shrink-0 ${isTransparent ? "text-white" : "text-[#1a1a1a]"}`} />
+      {/* Placeholder sampai script Google selesai dimuat & di-init */}
+      {!isLoaded && (
+        <span className="text-xs font-medium" aria-hidden="true">
+          EN
+        </span>
+      )}
       <div
         id="google_translate_element"
         className={isTransparent ? "translate-dark" : "translate-light"}

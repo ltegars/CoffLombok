@@ -1,4 +1,4 @@
-import kelanaKopiLogo from "../../assets/icons/logo-kelana-kopi.svg";
+import kelanaKopiLogo from "../../assets/icons/logo-kelana-kopi.webp";
 
 import americanoKopling from "../../assets/images/kopling/americano-kopling.webp";
 import kopiSusuKopling from "../../assets/images/kopling/kopi-susu-kopling.webp";

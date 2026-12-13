@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import logo from "../assets/icons/iconWeb-scroll.svg";
+import logo from "../assets/icons/iconWeb-scroll.webp";
 
 // Config Animasi Framer Motion
 const containerVariants = {

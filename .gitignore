@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment & Local Tooling
+.env
+.env.*.local
+.claude/settings.local.json
+.vercel
+.claude/
